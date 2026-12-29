@@ -21,7 +21,7 @@ PLSFormater >> formatedMethod [
 
 { #category : 'accessing' }
 PLSFormater >> formatterClass [
-	^ RBProgramNode formatterClass
+	^ OCProgramNode formatterClass
 ]
 
 { #category : 'accessing' }
