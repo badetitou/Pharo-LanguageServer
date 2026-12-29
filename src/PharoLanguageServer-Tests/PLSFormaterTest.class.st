@@ -16,5 +16,5 @@ PLSFormaterTest >> testFormated [
 	formatter := PLSFormater new
 		sourceCode: source;
 		yourself.
-	self assert: formatter formated equals: (RBProgramNode formatterClass format: (RBParser parseExpression: source))
+	self assert: formatter formated equals: (OCProgramNode formatterClass format: (RBParser parseExpression: source))
 ]

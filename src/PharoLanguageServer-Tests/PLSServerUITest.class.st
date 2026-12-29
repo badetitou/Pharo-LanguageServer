@@ -121,6 +121,8 @@ PLSServerUITest >> testChooseOrRequestAnswersTheTypedText [
 		            answer: [
 		            self manager
 			            chooseOrRequestFrom: #( 'one' )
+			            values: #( 'one' )
+			            lines: #(  )
 			            title: 'Pick' ]
 		            with: '"result":{"text":"other"}'.
 	self assert: exchange second equals: 'other'

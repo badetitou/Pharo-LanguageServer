@@ -44,7 +44,7 @@ PLSDiagnosticsParamsEngine >> computeDiagnostics [
 				       parse ].
 	diagnostics := OrderedCollection new.
 	ast acceptVisitor:
-		(RBParseErrorNodeVisitor new visitBlock: [ :aErrorBlock |
+		(OCParseErrorNodeVisitor new visitBlock: [ :aErrorBlock |
 			 diagnostics add: (PLSDiagnostic new
 					  message: aErrorBlock errorMessage;
 					  range: (PLSRange

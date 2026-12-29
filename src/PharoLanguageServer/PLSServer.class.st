@@ -1407,7 +1407,7 @@ PLSServer >> envCompileMethodIn: aBehavior from: source protocol: protocol repla
 	ast := RBParser parseFaultyMethod: source.
 	diagnostics := OrderedCollection new.
 	ast acceptVisitor:
-		(RBParseErrorNodeVisitor new visitBlock: [ :errorNode |
+		(OCParseErrorNodeVisitor new visitBlock: [ :errorNode |
 				 diagnostics add: (self
 						  envDiagnostic: errorNode errorMessage
 						  in: source
@@ -5074,7 +5074,7 @@ PLSServer >> typeDefinitionAt: position in: textDocument [
 	document := self context textItem: (textDocument at: #uri).
 	canBeClass := document nodeAt: position.
 	canBeClass ifNil: [ ^ {  } ].
-	((canBeClass isKindOf: RBProgramNode) not or: [ 
+	((canBeClass isKindOf: OCProgramNode) not or: [ 
 		 canBeClass isVariable not ]) ifTrue: [ ^ {  } ].
 	aClass := self class environment
 		          at: canBeClass name asSymbol
